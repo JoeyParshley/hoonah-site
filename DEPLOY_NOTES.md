@@ -10,3 +10,12 @@
 - Removed the montage card from the home page: each montage is reached only by its own direct link (e.g. /hoonah-montage/joe).
 - Set Dad's page occasionLine to "For Joe's birthday" (share-by date still to add) and re-copied it.
 - occasionLine now "For Joe's birthday party on Dec 20 · please share by Dec 13" (Dec 13 is a suggested deadline Joey can change); re-copied.
+- Joey said ship the home page as drafted. Scanned files for secrets: only the Apps Script /exec URL (fine to publish). Added .gitignore (.DS_Store, .vercel, .env*).
+- `git init`, first commit, `gh repo create hoonah-site --public --push`: https://github.com/JoeyParshley/hoonah-site
+- `vercel link` created project `hoonah-site` (joey-parshley-s-projects), connected to the GitHub repo, so pushes to `main` deploy to production. `vercel deploy --prod`: https://hoonah-site.vercel.app (home and /hoonah-montage/joe both return 200).
+- `vercel domains add` hoonah.ai and www.hoonah.ai to hoonah-site. DNS at GoDaddy needed:
+  - Delete the existing parking `A @` records (13.248.243.5, 76.223.105.230)
+  - `A @ 216.198.79.1` and `A @ 64.29.17.1`
+  - Change `CNAME www` (now `@`) to `cb3ffd0bdc984a88.vercel-dns-017.com`
+  - Leave `CNAME kitchen` alone.
+  - Then check with `vercel domains verify hoonah.ai` and `vercel domains verify www.hoonah.ai`.
