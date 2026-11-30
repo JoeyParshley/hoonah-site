@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joe's Memory Garden</title>
+<meta name="description" content="Share a favorite photo, a funny story or a few words for Joe's montage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* ---- Edit these per montage ---- */
+/* CONFIG lives in the script at the bottom of this file. */
+:root{
+  --bg:#f7f2e8; --card:#fffdf8; --ink:#1c2430; --muted:#5b6470; --line:#e3dacb;
+  --accent:#1f4e5f; --accent-ink:#fffdf8; --warm:#c8892f; --warm-soft:#f4e3c6; --ok:#2f6b45; --err:#a33a2c;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --card:#1a2129; --ink:#eef0f2; --muted:#a3acb6; --line:#2c3540;
+  --accent:#7fb7c9; --accent-ink:#0f151a; --warm:#e0a85a; --warm-soft:#3a2d1a; --ok:#78c495; --err:#ff8a7a;
+}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --card:#1a2129; --ink:#eef0f2; --muted:#a3acb6; --line:#2c3540;
+  --accent:#7fb7c9; --accent-ink:#0f151a; --warm:#e0a85a; --warm-soft:#3a2d1a; --ok:#78c495; --err:#ff8a7a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--sans)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;font:600 .95rem var(--sans);color:var(--ink);text-decoration:none}
+.mono{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--warm-soft);color:var(--accent);font:650 1rem var(--serif)}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.8rem 1.25rem;border-radius:999px;font:600 1rem/1 var(--sans);text-decoration:none;cursor:pointer;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:.55rem .95rem;font-size:.9rem}
+.btn[disabled]{opacity:.6;cursor:progress}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding-block:2.5rem 3.5rem}
+.hero>*{min-width:0}
+.eyebrow{font:600 .75rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2{font-family:var(--serif);font-weight:650;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,3.8rem);margin-top:1rem}
+h1 em{font-style:italic;font-weight:500;color:var(--accent)}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
+.lede{font-size:1.1rem;max-width:44ch;margin:1.1rem 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+.small-note{color:var(--muted);font-size:.9rem;margin-top:1rem}
+
+.collage{position:relative;height:360px}
+.polaroid{position:absolute;background:var(--card);padding:.7rem .7rem 2.2rem;border-radius:4px;box-shadow:0 18px 40px -22px rgba(0,0,0,.45);width:58%;max-width:260px}
+.polaroid .ph{aspect-ratio:4/5;border-radius:2px;background:linear-gradient(150deg,var(--accent),#3f7d6b)}
+.polaroid span{position:absolute;bottom:.6rem;left:.9rem;font:italic 500 1rem var(--serif);color:var(--muted)}
+.p1{top:10px;left:0;transform:rotate(-5deg)}
+.p2{bottom:0;right:4%;transform:rotate(4deg)}
+.p2 .ph{background:linear-gradient(160deg,var(--warm),#9b5b2a)}
+.quote{position:absolute;z-index:3;top:0;right:0;width:52%;max-width:230px;background:var(--warm-soft);padding:1rem 1.1rem;border-radius:4px;transform:rotate(3deg);font:500 1.05rem/1.35 var(--serif);box-shadow:0 12px 30px -20px rgba(0,0,0,.4)}
+.quote small{display:block;margin-top:.6rem;font:600 .68rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+.band{padding-block:3rem;border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem;padding:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+.steps b{display:block;font:650 1.6rem var(--serif);color:var(--warm)}
+
+.wall-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
+.wall{columns:3 280px;column-gap:1rem;margin-top:1.6rem}
+.note{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1rem}
+.note .t{font:600 .7rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--warm)}
+.note p{margin:.5rem 0 .7rem;font:500 1.02rem/1.5 var(--serif);white-space:pre-line}
+.note .by{font-size:.88rem;color:var(--muted)}
+.note .pc{display:inline-block;margin-top:.5rem;font-size:.8rem;color:var(--accent)}
+.empty{text-align:center;padding:2.5rem 1rem;border:2px dashed var(--line);border-radius:14px;color:var(--muted)}
+
+dialog{border:0;padding:0;border-radius:18px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
+dialog::backdrop{background:rgba(10,14,20,.55)}
+.dlg{padding:1.5rem}
+.dlg-head{display:flex;justify-content:space-between;align-items:start;gap:1rem}
+.x{background:none;border:0;font-size:1.6rem;line-height:1;color:var(--muted);cursor:pointer;padding:.2rem .4rem}
+form{display:grid;gap:1rem;margin-top:1.2rem}
+label{display:grid;gap:.35rem;font-weight:600;font-size:.92rem}
+input[type=text],select,textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:.65rem .75rem;width:100%}
+textarea{min-height:140px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.drop{display:grid;place-items:center;text-align:center;gap:.3rem;padding:1.3rem;border:2px dashed var(--line);border-radius:12px;cursor:pointer;color:var(--muted);font-weight:400}
+.drop strong{color:var(--ink)}
+.drop.over{border-color:var(--accent);background:var(--warm-soft)}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.thumbs div{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--line)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:2px;right:2px;width:1.4rem;height:1.4rem;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;line-height:1}
+.check{display:flex;gap:.6rem;align-items:start;font-weight:400}
+.check input{margin-top:.3rem;width:1.1rem;height:1.1rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.status{font-weight:600;margin:0}
+.status.ok{color:var(--ok)} .status.err{color:var(--err)}
+.draft{display:inline-block;background:var(--warm);color:#1c1406;font:600 .72rem/1.4 var(--sans);padding:.15rem .55rem;border-radius:4px}
+footer{padding-block:2rem;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.92rem}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:2rem;padding-block:1.5rem 2.5rem}
+  .collage{height:300px;max-width:420px}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:480px){.row{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top"><span class="mono" aria-hidden="true">J</span><span data-honoree-title>Joe's Memory Garden</span></a>
+    <button class="btn ghost small" type="button" data-open>Add a memory</button>
+  </header>
+</div>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <p class="eyebrow">A little corner of the internet for <span data-honoree>Joe</span></p>
+      <h1>Help us celebrate <em data-honoree>Joe</em>.</h1>
+      <p class="lede">Share a favorite photo, a funny story, or the words you want him to hear. You can add up to 10 photos at a time. Have more? Send another memory, or <a data-email-link href="#">email Joey</a> and we'll help.</p>
+      <p class="draft" data-draft-occasion>DRAFT · occasion and deadline still to add</p>
+      <div class="cta">
+        <button class="btn primary" type="button" data-open>Share something special →</button>
+        <a class="btn ghost" href="#memories">See the memories</a>
+      </div>
+      <p class="small-note">Made with love by family and friends.</p>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="polaroid p1"><div class="ph"></div><span>Your photo here</span></div>
+      <div class="quote">"The kind of dad who shows up, every single time."<small>Someone who loves him</small></div>
+      <div class="polaroid p2"><div class="ph"></div><span>Best days</span></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>Every memory adds to the montage</h2>
+      <ol class="steps">
+        <li><b>01</b><strong>Write a note.</strong> A favorite memory, a story, some advice, or a few words of love.</li>
+        <li><b>02</b><strong>Add photos.</strong> Old prints you've snapped with your phone count too.</li>
+        <li><b>03</b><strong>We put it together.</strong> Everything becomes one video for <span data-honoree>Joe</span>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="memories">
+    <div class="wrap">
+      <div class="wall-head">
+        <div>
+          <p class="eyebrow">From his favorite people</p>
+          <h2>Notes, snapshots &amp; stories</h2>
+        </div>
+        <button class="btn ghost small" type="button" data-open>Add yours +</button>
+      </div>
+      <div class="wall" id="wall" aria-live="polite"></div>
+      <div class="empty" id="empty">
+        <p><strong>Be the first to add a memory.</strong><br>Your words will appear here.</p>
+        <button class="btn primary small" type="button" data-open>Start the collection</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Made for <span data-honoree>Joe</span>, with a whole lot of love.</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg">
+    <div class="dlg-head">
+      <div>
+        <p class="eyebrow">For <span data-honoree>Joe</span></p>
+        <h2 id="dlgTitle">Share a memory</h2>
+      </div>
+      <button class="x" type="button" id="close" aria-label="Close">×</button>
+    </div>
+    <form id="form" novalidate>
+      <div class="row">
+        <label for="fName">Your name<input id="fName" name="name" type="text" autocomplete="name" maxlength="120" required></label>
+        <label for="fRel">How do you know him?<input id="fRel" name="relationship" type="text" maxlength="120" placeholder="Son, friend, neighbor…"></label>
+      </div>
+      <label for="fType">What are you sharing?
+        <select id="fType" name="type">
+          <option>Favorite memory</option>
+          <option>Funny story</option>
+          <option>Words of love</option>
+          <option>Advice</option>
+          <option>Inside joke</option>
+          <option>Just photos</option>
+        </select>
+      </label>
+      <label for="fMsg">Your message<textarea id="fMsg" name="message" maxlength="8000"></textarea></label>
+      <div>
+        <label class="drop" id="drop" for="fPhotos">
+          <strong>Drop in some photos</strong>
+          <span>Choose up to 10 JPG, PNG, WebP or GIF images</span>
+          <input id="fPhotos" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+        </label>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <label class="check"><input id="fConsent" type="checkbox" checked> I'm happy for my message to appear on this page.</label>
+      <div class="hp" aria-hidden="true"><label>Website<input id="fWeb" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <p class="status" id="status" role="status"></p>
+      <div><button class="btn primary" type="submit" id="submit">Add to the garden →</button></div>
+    </form>
+  </div>
+</dialog>
+
+<script>
+/* ===== Per-montage settings ===== */
+const CONFIG = {
+  honoree: "Joe",
+  pageTitle: "Joe's Memory Garden",
+  contactEmail: "",          // e.g. Joey's address for the "email Joey" link; leave blank to hide the link
+  scriptUrl: "https://script.google.com/macros/s/AKfycbxcNGOlixengiIMY3_phlOjAiERoLOJ_W1T05B48uDlDk207gbf0PDp7ctJooYfX71lBQ/exec", // Apps Script web app URL ending in /exec (see apps-script/Code.gs)
+  occasionLine: "For Joe's birthday party on Dec 20 · please share by Dec 13",          // e.g. "For Dad's 80th birthday · please share by Jan 15"; blank shows the DRAFT tag
+  maxPhotos: 10,
+  maxEdge: 2400              // photos are resized so the long side is at most this many pixels
+};
+/* ================================= */
+
+(function(){
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+  $$("[data-honoree]").forEach(el => el.textContent = CONFIG.honoree);
+  $$("[data-honoree-title]").forEach(el => el.textContent = CONFIG.pageTitle);
+  document.title = CONFIG.pageTitle;
+  const emailLink = $("[data-email-link]");
+  if (CONFIG.contactEmail) emailLink.href = "mailto:" + CONFIG.contactEmail;
+  else emailLink.replaceWith(document.createTextNode("ask Joey"));
+  const occ = $("[data-draft-occasion]");
+  if (CONFIG.occasionLine) { occ.textContent = CONFIG.occasionLine; occ.className = "small-note"; }
+
+  const dlg = $("#dlg"), form = $("#form"), status = $("#status"), submit = $("#submit");
+  $$("[data-open]").forEach(b => b.addEventListener("click", () => { dlg.showModal(); $("#fName").focus(); }));
+  $("#close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+  // Photos
+  let photos = [];
+  const input = $("#fPhotos"), drop = $("#drop"), thumbs = $("#thumbs");
+  function addFiles(list){
+    const ok = [...list].filter(f => /^image\/(jpeg|png|webp|gif)$/.test(f.type));
+    const room = CONFIG.maxPhotos - photos.length;
+    if (ok.length > room) setStatus(`Only ${CONFIG.maxPhotos} photos per memory. Send another memory for the rest.`, "err");
+    photos = photos.concat(ok.slice(0, Math.max(0, room)));
+    renderThumbs();
+  }
+  function renderThumbs(){
+    thumbs.replaceChildren(...photos.map((f, i) => {
+      const d = document.createElement("div");
+      const img = document.createElement("img"); img.alt = ""; img.src = URL.createObjectURL(f);
+      const x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Remove photo " + (i+1));
+      x.addEventListener("click", () => { photos.splice(i, 1); renderThumbs(); });
+      d.append(img, x); return d;
+    }));
+  }
+  input.addEventListener("change", () => { addFiles(input.files); input.value = ""; });
+  ["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => addFiles(e.dataTransfer.files));
+
+  async function encode(file){
+    if (file.type === "image/gif") return { type: file.type, data: await toB64(file) };
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" }).catch(() => null);
+    if (!bmp) return { type: file.type, data: await toB64(file) };
+    const scale = Math.min(1, CONFIG.maxEdge / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.88));
+    return { type: "image/jpeg", data: await toB64(blob) };
+  }
+  function toB64(blob){
+    return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(blob); });
+  }
+  function setStatus(t, kind){ status.textContent = t; status.className = "status" + (kind ? " " + kind : ""); }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = $("#fName").value.trim(), message = $("#fMsg").value.trim();
+    if (!name) { setStatus("Please add your name.", "err"); $("#fName").focus(); return; }
+    if (!message && !photos.length) { setStatus("Add a message or at least one photo.", "err"); return; }
+    if (!CONFIG.scriptUrl) { setStatus("This page isn't connected yet, so nothing was sent.", "err"); return; }
+    submit.disabled = true; setStatus(photos.length ? "Preparing your photos…" : "Sending…");
+    try {
+      const encoded = [];
+      for (const f of photos) encoded.push(await encode(f));
+      setStatus("Sending…");
+      const res = await fetch(CONFIG.scriptUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          name, message,
+          relationship: $("#fRel").value.trim(),
+          type: $("#fType").value,
+          consent: $("#fConsent").checked,
+          website: $("#fWeb").value,
+          photos: encoded
+        })
+      });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || "Something went wrong.");
+      form.reset(); photos = []; renderThumbs();
+      setStatus("Thank you! Your memory was added. Feel free to send another.", "ok");
+      loadWall();
+    } catch (err) {
+      setStatus((err && err.message) || "Something went wrong. Please try again.", "err");
+    } finally { submit.disabled = false; }
+  });
+
+  // Memory wall
+  async function loadWall(){
+    if (!CONFIG.scriptUrl) return;
+    try {
+      const res = await fetch(CONFIG.scriptUrl, { cache: "no-store" });
+      const out = await res.json();
+      const items = (out && out.items) || [];
+      $("#empty").hidden = items.length > 0;
+      $("#wall").replaceChildren(...items.map(it => {
+        const a = document.createElement("article"); a.className = "note";
+        const t = document.createElement("div"); t.className = "t"; t.textContent = it.type || "Memory";
+        a.append(t);
+        if (it.message) { const p = document.createElement("p"); p.textContent = "“" + it.message + "”"; a.append(p); }
+        const by = document.createElement("div"); by.className = "by";
+        by.textContent = "— " + (it.name || "Someone") + (it.relationship ? ", " + it.relationship : "");
+        a.append(by);
+        if (it.photoCount) { const pc = document.createElement("span"); pc.className = "pc"; pc.textContent = "+ " + it.photoCount + " photo" + (it.photoCount > 1 ? "s" : ""); a.append(pc); }
+        return a;
+      }));
+    } catch (_) { /* leave the empty state */ }
+  }
+  loadWall();
+})();
+</script>
+</body>
+</html>

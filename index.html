@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoonah</title>
+<!-- DRAFT NOTE: replace this description with one sentence about what hoonah.ai is. -->
+<meta name="description" content="Hoonah: a small family workshop of web projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f7f2e8; --card:#fffdf8; --ink:#1c2430; --muted:#5b6470; --line:#e3dacb;
+  --accent:#1f4e5f; --warm:#c8892f; --warm-soft:#f4e3c6;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12171d; --card:#1a2129; --ink:#eef0f2; --muted:#a3acb6; --line:#2c3540;
+  --accent:#7fb7c9; --warm:#e0a85a; --warm-soft:#3a2d1a;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--sans)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:1.25rem 0;display:flex;align-items:center;gap:.6rem;font-weight:600}
+.mono{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--warm-soft);color:var(--accent);font:650 1rem var(--serif)}
+.hero{padding:3.5rem 0 2.5rem}
+h1{font:650 clamp(2.4rem,6vw,3.6rem)/1.1 var(--serif);margin:0 0 1rem}
+.lede{font-size:1.15rem;color:var(--muted);max-width:38rem;margin:0}
+h2{font:600 .8rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2.5rem 0 1rem}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.25rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h3{font:650 1.2rem var(--serif);margin:0 0 .3rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.tag{display:inline-block;margin-top:.7rem;font:600 .72rem var(--sans);padding:.15rem .55rem;border-radius:4px;background:var(--warm-soft);color:var(--ink)}
+footer{margin:4rem 0 2rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="mono">H</span> hoonah.ai</header>
+
+  <section class="hero">
+    <!-- DRAFT NOTE: write your own headline and intro. What does "Hoonah" mean to you, and who is this site for? -->
+    <h1>Hoonah</h1>
+    <p class="lede">A small workshop of family projects: recipes, keepsakes and experiments, built for the people we love.</p>
+  </section>
+
+  <h2>Projects</h2>
+  <div class="grid">
+    <a class="card" href="https://kitchen.hoonah.ai">
+      <h3>Kitchen</h3>
+      <p>Family recipes and drinks, with servings you can scale.</p>
+      <span class="tag">Live</span>
+    </a>
+    <!-- DRAFT NOTE: add, remove or rename "Coming soon" cards for the projects you want to mention (bingo, concierge, labs, pickleball, podcast, school). -->
+    <div class="card">
+      <h3>More soon</h3>
+      <p>Podcast, pickleball, bingo and a few other ideas are on the bench.</p>
+      <span class="tag">Coming soon</span>
+    </div>
+  </div>
+
+  <footer>
+    <!-- DRAFT NOTE: add a contact line or link here if you want one, or leave just the copyright. -->
+    © 2026 Hoonah
+  </footer>
+</div>
+</body>
+</html>
