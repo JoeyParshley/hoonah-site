@@ -19,3 +19,4 @@
   - Change `CNAME www` (now `@`) to `cb3ffd0bdc984a88.vercel-dns-017.com`
   - Leave `CNAME kitchen` alone.
   - Then check with `vercel domains verify hoonah.ai` and `vercel domains verify www.hoonah.ai`.
+- 20:45 UTC: Joey updated GoDaddy DNS. Both domains verify in Vercel; HTTPS live a minute later. https://hoonah.ai, https://www.hoonah.ai and https://hoonah.ai/hoonah-montage/joe all return 200; http redirects to https.
