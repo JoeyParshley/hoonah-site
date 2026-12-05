@@ -20,3 +20,7 @@
   - Leave `CNAME kitchen` alone.
   - Then check with `vercel domains verify hoonah.ai` and `vercel domains verify www.hoonah.ai`.
 - 20:45 UTC: Joey updated GoDaddy DNS. Both domains verify in Vercel; HTTPS live a minute later. https://hoonah.ai, https://www.hoonah.ai and https://hoonah.ai/hoonah-montage/joe all return 200; http redirects to https.
+
+## 2026-12-05
+
+- Added `main-attraction/index.html`: a one-page AI concierge proposal from Hoonah.ai to Mane Attraction Wigs (Peabody, MA). It is reached only by its direct link (https://hoonah.ai/main-attraction/), is not linked from the home page, and has `noindex` set. Placeholders for Joey to fill in before sharing: the retainer price and the contact details (marked `PLACEHOLDER` in HTML comments).
