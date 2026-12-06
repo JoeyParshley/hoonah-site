@@ -3,71 +3,317 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hoonah</title>
-<!-- DRAFT NOTE: replace this description with one sentence about what hoonah.ai is. -->
-<meta name="description" content="Hoonah: a small family workshop of web projects.">
+<title>Hoonah.ai · Friendly AI help for small businesses and everyday life</title>
+<meta name="description" content="Hoonah.ai helps small businesses and everyday people use AI to make work and home life easier. AI first, not AI only. Fun, friendly, creative, intelligent, attentive.">
+<meta property="og:title" content="Hoonah.ai · AI help that's actually fun">
+<meta property="og:description" content="An AI concierge for small businesses, plus AI help and training for everyday life.">
+<meta property="og:url" content="https://hoonah.ai/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{
-  --bg:#f7f2e8; --card:#fffdf8; --ink:#1c2430; --muted:#5b6470; --line:#e3dacb;
-  --accent:#1f4e5f; --warm:#c8892f; --warm-soft:#f4e3c6;
-  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+  --bg:#f7f2e8; --card:#fffdf8; --ink:#1c2430; --muted:#55606c; --line:#e3dacb;
+  --accent:#1f4e5f; --accent-ink:#ffffff; --warm:#c8892f; --warm-soft:#f4e3c6; --deep:#132f3a;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#12171d; --card:#1a2129; --ink:#eef0f2; --muted:#a3acb6; --line:#2c3540;
-  --accent:#7fb7c9; --warm:#e0a85a; --warm-soft:#3a2d1a;
-}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--sans)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.04rem/1.65 var(--sans)}
 a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
-header{padding:1.25rem 0;display:flex;align-items:center;gap:.6rem;font-weight:600}
-.mono{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--warm-soft);color:var(--accent);font:650 1rem var(--serif)}
-.hero{padding:3.5rem 0 2.5rem}
-h1{font:650 clamp(2.4rem,6vw,3.6rem)/1.1 var(--serif);margin:0 0 1rem}
-.lede{font-size:1.15rem;color:var(--muted);max-width:38rem;margin:0}
-h2{font:600 .8rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2.5rem 0 1rem}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.25rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
-a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.card h3{font:650 1.2rem var(--serif);margin:0 0 .3rem}
-.card p{margin:0;color:var(--muted);font-size:.95rem}
-.tag{display:inline-block;margin-top:.7rem;font:600 .72rem var(--sans);padding:.15rem .55rem;border-radius:4px;background:var(--warm-soft);color:var(--ink)}
-footer{margin:4rem 0 2rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:.5rem 1rem;z-index:10}
+.skip:focus{left:10px;top:10px}
+h1,h2,h3{font-family:var(--serif);font-weight:650;line-height:1.12;margin:0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:.35rem 0 1rem}
+h3{font-size:1.25rem;margin-bottom:.35rem}
+p{margin:0 0 1rem}
+section{padding:4.5rem 0}
+.eyebrow{font:600 .76rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--warm)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:44rem}
+.est{display:inline-block;font:600 .72rem var(--sans);letter-spacing:.05em;text-transform:uppercase;background:var(--warm-soft);color:var(--ink);padding:.2rem .55rem;border-radius:999px;white-space:nowrap}
+.btn{display:inline-block;padding:.85rem 1.4rem;border-radius:999px;font:600 1rem var(--sans);text-decoration:none;border:1.5px solid transparent}
+.btn-primary{background:var(--warm);color:#1c1408}
+.btn-primary:hover{background:#dba04a}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{border-color:#fff}
+
+/* nav + hero */
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-15%;top:-30%;width:70%;height:140%;background:radial-gradient(closest-side,rgba(200,137,47,.28),transparent);pointer-events:none}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;position:relative;z-index:1;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:600;color:#fff;text-decoration:none}
+.mono{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--warm-soft);color:var(--accent);font:650 1rem var(--serif);flex:none}
+.links{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.95rem}
+.links a{color:#d6e2e6;text-decoration:none}
+.links a:hover{color:#fff}
+.hero-inner{padding:3.5rem 0 5rem;position:relative;z-index:1}
+.hero .eyebrow{color:#f0c27e}
+.hero h1{font-size:clamp(2.5rem,7vw,4.4rem);margin:.6rem 0 1.2rem;max-width:16ch}
+.hero h1 em{font-style:normal;color:#f0c27e}
+.hero .lead{color:#d6e2e6}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.oneshot{display:inline-block;margin-top:1.5rem;padding:.45rem .9rem;border:1px dashed rgba(240,194,126,.7);border-radius:999px;font-size:.88rem;color:#d6e2e6}
+.oneshot b{color:#f0c27e;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;margin-right:.35rem}
+
+/* cards */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-top:1.8rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.35rem;display:flex;flex-direction:column}
+.card p{color:var(--muted);font-size:.97rem;flex:1}
+.card .num{font:650 1rem var(--serif);color:var(--warm)}
+.card .ico{font-size:1.5rem;line-height:1;margin-bottom:.5rem}
+.two{display:grid;gap:2.5rem;grid-template-columns:1.1fr .9fr;align-items:start}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:12px;padding:1.4rem 1.5rem}
+.note ul{margin:.4rem 0 0;padding-left:1.1rem}
+.note li{margin:.35rem 0}
+.alt{background:#efe6d6}
+.doors{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:1.8rem}
+.door{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.7rem;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.door:hover{transform:translateY(-2px);border-color:var(--accent)}
+.door h3{font-size:1.6rem}
+.door p{color:var(--muted);margin:.4rem 0 1rem}
+.door span{font-weight:600;color:var(--accent)}
+
+/* steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.2rem 1.2rem}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--warm-soft);color:var(--accent);font:650 1rem var(--serif);margin-bottom:.6rem}
+.steps strong{display:block;margin-bottom:.25rem}
+.steps span{color:var(--muted);font-size:.95rem}
+
+/* pricing */
+.pricing{background:var(--deep);color:#fff}
+.pricing .eyebrow{color:#f0c27e}
+.pricing .lead{color:#d6e2e6}
+.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:1.8rem}
+.plan{background:#1a3c48;border:1px solid #2c5562;border-radius:16px;padding:1.4rem;display:flex;flex-direction:column}
+.plan h3{color:#fff}
+.plan .amt{font:650 2rem var(--serif);color:#f0c27e;margin:.3rem 0 .1rem}
+.plan .per{font-size:.85rem;color:#a9c0c7;margin-bottom:.8rem}
+.plan ul{padding-left:1.1rem;margin:0;color:#d6e2e6;font-size:.94rem;flex:1}
+.plan li{margin:.35rem 0}
+.plan.feature{background:#f4e3c6;color:var(--ink);border-color:#f4e3c6}
+.plan.feature h3{color:var(--ink)}
+.plan.feature .amt{color:var(--accent)}
+.plan.feature .per{color:#6d5a3a}
+.plan.feature ul{color:#3c3426}
+.subhead{font:650 1.35rem var(--serif);margin:2.6rem 0 0;color:#fff}
+.founding{margin-top:2rem;border:1.5px dashed #f0c27e;border-radius:16px;padding:1.4rem 1.6rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.founding p{margin:0;flex:1;min-width:240px;color:#e9eff1}
+.founding strong{color:#f0c27e}
+.fine{font-size:.85rem;color:var(--muted)}
+.pricing .fine{color:#a9c0c7}
+
+/* why */
+.traits{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-top:1.6rem}
+.trait{background:var(--card);border-radius:14px;padding:1.1rem 1.2rem;border:1px solid var(--line)}
+.trait b{display:block;font:650 1.3rem var(--serif);margin-bottom:.2rem;color:var(--accent)}
+.trait span{font-size:.95rem;color:var(--muted)}
+.name-story{margin-top:2rem;background:var(--accent);color:#fff;border-radius:18px;padding:1.6rem 1.8rem;display:flex;gap:1.3rem;align-items:center}
+.name-story .mono{width:3.2rem;height:3.2rem;font-size:1.6rem}
+.name-story p{margin:0;font:500 1.2rem/1.5 var(--serif)}
+.name-story small{display:block;margin-top:.4rem;font:500 .88rem var(--sans);color:#f0c27e}
+
+/* contact */
+.contact{text-align:center}
+.contact h2{max-width:20ch;margin-left:auto;margin-right:auto}
+.contact .lead{margin:0 auto 1.8rem}
+.mail{display:inline-block;margin-top:1rem;font:600 1.1rem var(--sans)}
+footer{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .two,.doors{grid-template-columns:1fr}
+  section{padding:3.4rem 0}
+  .hero-inner{padding:2.2rem 0 3.6rem}
+  .links{display:none}
+  .name-story{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#12171d;--card:#1a2129;--ink:#eef0f2;--muted:#a3acb6;--line:#2c3540;--accent:#7fb7c9;--warm-soft:#3a2d1a}
+  .alt{background:#161c23}
+  .mono{color:#f0c27e}
+  .name-story{background:#1f4e5f}
+  .plan.feature{background:#3a2d1a;border-color:#3a2d1a;color:#eef0f2}
+  .plan.feature h3,.plan.feature ul{color:#eef0f2}
+  .plan.feature .amt{color:#f0c27e}
+  .plan.feature .per{color:#cdb48a}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header><span class="mono">H</span> hoonah.ai</header>
+<a class="skip" href="#main">Skip to content</a>
 
-  <section class="hero">
-    <!-- DRAFT NOTE: write your own headline and intro. What does "Hoonah" mean to you, and who is this site for? -->
-    <h1>Hoonah</h1>
-    <p class="lede">A small workshop of family projects: recipes, keepsakes and experiments, built for the people we love.</p>
-  </section>
-
-  <h2>Projects</h2>
-  <div class="grid">
-    <a class="card" href="https://kitchen.hoonah.ai">
-      <h3>Kitchen</h3>
-      <p>Family recipes and drinks, with servings you can scale.</p>
-      <span class="tag">Live</span>
-    </a>
-    <!-- DRAFT NOTE: add, remove or rename "Coming soon" cards for the projects you want to mention (bingo, concierge, labs, pickleball, podcast, school). -->
-    <div class="card">
-      <h3>More soon</h3>
-      <p>Podcast, pickleball, bingo and a few other ideas are on the bench.</p>
-      <span class="tag">Coming soon</span>
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><span class="mono" aria-hidden="true">H</span> Hoonah.ai</a>
+      <div class="links">
+        <a href="#business">For business</a>
+        <a href="#home">For home</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-inner">
+      <p class="eyebrow">AI first, not AI only</p>
+      <h1>Good help. <em>More room for life.</em></h1>
+      <p class="lead">Hoonah.ai helps small businesses and everyday people use AI to make work and home life easier. We listen first, set up a few simple helpers that work in your voice, and teach you to use them. And we have fun doing it.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Book a free 20-minute chat</a>
+        <a class="btn btn-ghost" href="#pricing">See pricing</a>
+      </div>
+      <p class="oneshot"><b>One-shot build</b>This page was planned, written and built with AI in a single session, and checked by a person.</p>
     </div>
   </div>
+</header>
 
-  <footer>
-    <!-- DRAFT NOTE: add a contact line or link here if you want one, or leave just the copyright. -->
-    © 2026 Hoonah
-  </footer>
-</div>
+<main id="main">
+
+<section aria-labelledby="what">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">AI in plain language</p>
+      <h2 id="what">Think of it as a well-trained assistant that never sleeps.</h2>
+      <p class="lead">"AI" here simply means software that can read and write everyday language. You teach it how things work: your hours, your services, your family's schedule, how you like to talk to people. It then drafts answers, reminders, plans and posts for you.</p>
+      <p>It doesn't replace you. The relationships, the judgment and the personal touch stay yours. The AI takes the typing, the repeating and the remembering.</p>
+    </div>
+    <aside class="note" aria-label="Our approach">
+      <h3>Our rule: AI first, not AI only</h3>
+      <ul>
+        <li>You approve anything that goes out in your name until you trust it.</li>
+        <li>Anything sensitive is handed straight to a person.</li>
+        <li>Private information stays private. We set things up carefully.</li>
+        <li>You can switch any part of it off at any time.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section aria-labelledby="doors-h" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Two ways we help</p>
+    <h2 id="doors-h">Pick your door.</h2>
+    <div class="doors">
+      <a class="door" href="#business"><h3>For your business</h3><p>An AI concierge that handles inquiries, questions, follow-ups, reviews and posts, so you get more time with your customers.</p><span>See business help &darr;</span></a>
+      <a class="door" href="#home"><h3>For your home</h3><p>Help with budgeting, communicating, meals, entertainment, learning and AI training, so everyday life feels lighter.</p><span>See home help &darr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="business" class="alt" aria-labelledby="biz-h">
+  <div class="wrap">
+    <p class="eyebrow">For small businesses</p>
+    <h2 id="biz-h">Six jobs an AI concierge can take off your plate</h2>
+    <p class="lead">Built for owner-run businesses like boutiques, salons, studios, shops and service providers. The time figures are our own <strong>rough estimates</strong> for a small business, kept low on purpose. We measure your real numbers together.</p>
+    <div class="grid">
+      <article class="card"><span class="num">01</span><h3>Inquiries &amp; bookings</h3><p>Answers website, email and social messages at any hour, collects the details you need, and offers your open times.</p><span class="est">Estimate: 1–2 hrs / week</span></article>
+      <article class="card"><span class="num">02</span><h3>The questions you answer every day</h3><p>Hours, parking, pricing basics, policies, what to expect on a first visit. Answered warmly and consistently, in your words.</p><span class="est">Estimate: 1 hr / week</span></article>
+      <article class="card"><span class="num">03</span><h3>Gentle follow-ups</h3><p>Thank-yous, care tips and check-ins, drafted in your voice for you to approve, so customers feel remembered.</p><span class="est">Estimate: 30–45 min / week</span></article>
+      <article class="card"><span class="num">04</span><h3>Reviews</h3><p>Well-timed review requests to happy customers, plus suggested replies to new reviews that you post with one tap.</p><span class="est">Estimate: 15–30 min / week</span></article>
+      <article class="card"><span class="num">05</span><h3>Social posts</h3><p>Turn a quick photo into a ready-to-post caption, and plan a week of posts in one short sitting.</p><span class="est">Estimate: 1–2 hrs / week</span></article>
+      <article class="card"><span class="num">06</span><h3>Scheduling &amp; consistent info</h3><p>One source of truth for hours, closures and events, kept the same on your website, Google listing and social pages.</p><span class="est">Estimate: 30 min / week</span></article>
+    </div>
+    <p style="margin-top:1.4rem"><strong>Roughly 4–6 hours a week back</strong>, by our estimate. That's about one extra afternoon. Your real number depends on how busy you are, and we track it with you.</p>
+  </div>
+</section>
+
+<section id="home" aria-labelledby="home-h">
+  <div class="wrap">
+    <p class="eyebrow">For everyday life</p>
+    <h2 id="home-h">The same help, at home.</h2>
+    <p class="lead">Same approach: listen first, find where your time and energy go, set up a few simple helpers, and train you to use them with confidence. Friendly, private, and fun.</p>
+    <div class="grid">
+      <article class="card"><span class="ico" aria-hidden="true">&#128176;</span><h3>Budgeting</h3><p>Make sense of where the money goes, plan for big expenses, and build a simple monthly check-in you'll actually stick with.</p></article>
+      <article class="card"><span class="ico" aria-hidden="true">&#128172;</span><h3>Communicating</h3><p>Draft the hard email, the thank-you note or the family group message. Get help finding the right words, in your own voice.</p></article>
+      <article class="card"><span class="ico" aria-hidden="true">&#127859;</span><h3>Recipes &amp; meal planning</h3><p>Plan the week's meals around what's in the fridge, scale a family recipe, and turn it all into a shopping list.</p></article>
+      <article class="card"><span class="ico" aria-hidden="true">&#127881;</span><h3>Entertainment</h3><p>Plan the party, the game night or the trip, from invitations and playlists to itineraries and trivia.</p></article>
+      <article class="card"><span class="ico" aria-hidden="true">&#128218;</span><h3>Education</h3><p>Learn something new at your own pace, help the kids or grandkids with homework, or turn reading into audio for the road.</p></article>
+      <article class="card"><span class="ico" aria-hidden="true">&#129302;</span><h3>AI training</h3><p>Friendly, one-on-one lessons in using AI yourself: what to ask, what to trust, and how to keep your information safe. For you, your family or your team.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-h">Set it up once. We keep it running.</h2>
+    <ol class="steps">
+      <li><strong>A free 20-minute chat</strong><span>We get to know each other and see if this is worth your time. No pitch.</span></li>
+      <li><strong>A 45-minute assessment</strong><span>We ask a lot of questions about how your week really runs, and save recommendations for later.</span></li>
+      <li><strong>We do the homework</strong><span>AI helps us find where your time goes and research fixes, mostly affordable ready-made tools.</span></li>
+      <li><strong>A simple report, together</strong><span>A summary, the quick wins to do first, a four-day starter plan and an honest time estimate. You decide what's next.</span></li>
+      <li><strong>Build, then care</strong><span>We set up what you choose, you approve it, and we keep it current and teach you as you go.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="pricing" class="pricing" aria-labelledby="price-h">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2 id="price-h">Clear prices. No surprises.</h2>
+    <p class="lead">Start small, see the value, then decide. Every report and everything we build is yours to keep.</p>
+
+    <h3 class="subhead">For businesses</h3>
+    <div class="plans">
+      <div class="plan"><h3>AI Tools Assessment</h3><p class="amt">$750</p><p class="per">one time</p><ul><li>45-minute conversation</li><li>AI-assisted analysis</li><li>Simple report with 3–7 recommended tools</li><li>Review call together</li></ul></div>
+      <div class="plan feature"><h3>Concierge Build Week</h3><p class="amt">$2,500</p><p class="per">one time · 5 days, 3 short meetings</p><ul><li>An inquiry or booking request page</li><li>A website FAQ concierge in your voice</li><li>Follow-up and review messages</li><li>You approve everything before launch</li></ul></div>
+      <div class="plan"><h3>Feature Day</h3><p class="amt">$500</p><p class="per">per feature</p><ul><li>One add-on, built in a day</li><li>An event sign-up, a new page, a social post kit and more</li></ul></div>
+      <div class="plan"><h3>Concierge Care</h3><p class="amt">$600</p><p class="per">per month · cancel anytime</p><ul><li>Two 45-minute working calls a month</li><li>Updates as things change</li><li>Weekly social post drafts</li><li>A monthly time-saved report</li></ul></div>
+    </div>
+
+    <h3 class="subhead">For home</h3>
+    <div class="plans">
+      <div class="plan"><h3>Home AI Session</h3><p class="amt">$150</p><p class="per">90 minutes, one on one</p><ul><li>Pick a goal: budgeting, meals, a big trip, learning</li><li>We set up your helpers together</li><li>Simple notes to take home</li></ul></div>
+      <div class="plan"><h3>AI Training</h3><p class="amt">$300</p><p class="per">three 1-hour lessons</p><ul><li>For you, your family or your team</li><li>What to ask, what to trust, staying safe</li><li>Practice on your real tasks</li></ul></div>
+      <div class="plan"><h3>Home Care</h3><p class="amt">$75</p><p class="per">per month · cancel anytime</p><ul><li>A monthly check-in call</li><li>Help with questions by message</li><li>Fresh ideas as life changes</li></ul></div>
+    </div>
+
+    <div class="founding">
+      <p><strong>Founding case studies.</strong> We're inviting a few local businesses to get the assessment, the build week and three months of care free, in exchange for letting us share the results. Interested? Just ask.</p>
+      <a class="btn btn-primary" href="#contact">Ask about a spot</a>
+    </div>
+    <p class="fine" style="margin-top:1rem">Prices in US dollars, December 2026. Time savings are estimates, not guarantees.</p>
+  </div>
+</section>
+
+<section aria-labelledby="why-h">
+  <div class="wrap">
+    <p class="eyebrow">Why Hoonah</p>
+    <h2 id="why-h">Working with us is actually fun.</h2>
+    <p class="lead">Most people expect "AI help" to feel like a tech-support call. It shouldn't. We show up curious, laugh a lot, and leave you with things you're excited to use.</p>
+    <div class="traits">
+      <div class="trait"><b>Fun</b><span>Sessions you'll look forward to, not dread.</span></div>
+      <div class="trait"><b>Friendly</b><span>Plain English, no jargon, no question too small.</span></div>
+      <div class="trait"><b>Creative</b><span>Ideas made for you, not copied from a template.</span></div>
+      <div class="trait"><b>Intelligent</b><span>The right tool for the job, and honesty when you don't need AI at all.</span></div>
+      <div class="trait"><b>Attentive</b><span>We listen first, remember what matters, and follow up.</span></div>
+    </div>
+    <div class="name-story">
+      <span class="mono" aria-hidden="true">H</span>
+      <p>"Hoonah" is what my granddaughter calls me. I named the business after it because that's the spirit I want in every project: warm, a little playful, and all about the people.<small>The founder of Hoonah.ai</small></p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact alt" aria-labelledby="contact-h">
+  <div class="wrap">
+    <p class="eyebrow">Let's talk</p>
+    <h2 id="contact-h">Start with a free 20-minute chat.</h2>
+    <p class="lead">Tell us a little about your business or your week, and we'll find a time: in person, by phone, or over video.</p>
+    <a class="btn btn-primary" href="mailto:hoonah@hoonah.ai?subject=Free%2020-minute%20chat">Email hoonah@hoonah.ai</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Hoonah · AI first, not AI only</span>
+    <span>Also from Hoonah: <a href="https://kitchen.hoonah.ai">Kitchen</a>, family recipes with servings you can scale</span>
+  </div>
+</footer>
 </body>
 </html>
