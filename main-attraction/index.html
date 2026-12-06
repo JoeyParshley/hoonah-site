@@ -14,7 +14,7 @@
 <style>
 :root{
   --black:#111111; --ink:#1d1a19; --paper:#fbf7f4; --card:#ffffff; --muted:#5e5552; --line:#eadcd4;
-  --blush:#f8d1c2; --blush-deep:#f2b3a3; --gold:#8c7a45; --gold-light:#c9b47c;
+  --blush:#f8d1c2; --blush-deep:#f4a3a5; --pink:#f4a3a5; --gold:#8c7a45; --gold-light:#c9b47c;
   --serif:"Forum",Georgia,"Times New Roman",serif; --sans:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
@@ -52,6 +52,22 @@ section{padding:4.5rem 0}
 .btn-primary:hover{background:#fff}
 .btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
 .btn-ghost:hover{border-color:#fff}
+
+.for{display:flex;align-items:center;gap:.6rem}
+.for img{width:34px;height:34px;object-fit:contain;flex:none}
+.oneshot{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.4rem;padding:.45rem .9rem;border:1px dashed var(--gold-light);border-radius:999px;font:500 .88rem var(--sans);color:#e4dcd8}
+.oneshot b{color:var(--blush);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem}
+.hero-logo{position:absolute;right:0;top:2.6rem;width:clamp(120px,22vw,260px);height:auto;opacity:.9}
+@media (max-width:820px){.hero-logo{position:static;width:72px;margin-bottom:.8rem;opacity:1}}
+
+/* handout section */
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:1.6rem}
+.fact{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--pink);border-radius:12px;padding:1.1rem 1.2rem}
+.fact strong{display:block;font:1.35rem/1.2 var(--serif);font-weight:400;margin-bottom:.3rem}
+.fact span{color:var(--muted);font-size:.95rem}
+blockquote{margin:2rem 0 0;background:var(--pink);border-radius:16px;padding:1.6rem 1.8rem;font:1.35rem/1.45 var(--serif);color:var(--black)}
+blockquote footer{background:none;border:0;padding:.7rem 0 0;font:500 .92rem var(--sans);color:#3a2a2a}
+.why{margin-top:1.2rem;max-width:46rem}
 
 /* plain-language intro */
 .two{display:grid;gap:2.5rem;grid-template-columns:1.1fr .9fr;align-items:start}
@@ -136,9 +152,10 @@ footer p{margin:.3rem 0}
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="https://hoonah.ai"><span class="mono" aria-hidden="true">H</span> Hoonah.ai</a>
-      <span>A proposal prepared for <strong>Mane Attraction Wigs</strong>, Peabody, MA</span>
+      <span class="for"><img src="mane-attraction-logo.png" alt="" width="34" height="34"><span>A proposal prepared for <strong>Mane Attraction Wigs</strong>, Peabody, MA</span></span>
     </div>
     <div class="hero-inner">
+      <img class="hero-logo" src="mane-attraction-logo.png" alt="Mane Attraction Wigs logo" width="260" height="260">
       <p class="eyebrow">An AI concierge for your boutique</p>
       <h1>More time for the client in the chair. <em>Less time on the phone.</em></h1>
       <p class="lead">Nancy, your clients come to you during some of the hardest moments of their lives. They need your warmth, your eye and your time. This page shows how a little AI, set up and looked after by us, could handle the repetitive work around your boutique so more of your day goes to them.</p>
@@ -146,6 +163,7 @@ footer p{margin:.3rem 0}
         <a class="btn btn-primary" href="#meet">Let's talk for 20 minutes</a>
         <a class="btn btn-ghost" href="#demo">Try the sample concierge</a>
       </div>
+      <p class="oneshot"><b>One-shot build</b> Made by Hoonah.ai with AI in a single session from your website and handout, and checked by a person.</p>
     </div>
   </div>
 </header>
@@ -169,6 +187,26 @@ footer p{margin:.3rem 0}
         <li>You can switch any part of it off at any time.</li>
       </ul>
     </aside>
+  </div>
+</section>
+
+<section aria-labelledby="handout-h" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">What we learned from your handout</p>
+    <h2 id="handout-h">You already have the story. A concierge helps it get told every day.</h2>
+    <p class="lead">Your 2023 handout is packed with exactly what nervous first-time clients want to know. A concierge can draw on it to answer questions, write posts and point people to the right page, in your words.</p>
+    <div class="facts">
+      <div class="fact"><strong>Best of Salem &amp; Best of Danvers/Peabody</strong><span>2021, 2022 and 2023, plus Best of Northshore and features in local magazines</span></div>
+      <div class="fact"><strong>Free private consults</strong><span>Try on any wig with a disposable head covering. Every wig is sanitized afterward.</span></div>
+      <div class="fact"><strong>Hundreds of wigs in stock</strong><span>Human hair, hybrid and synthetic, plus toppers and turbans</span></div>
+      <div class="fact"><strong>A 3-step insurance process</strong><span>Prescription, then your custom invoice with the codes, then submit. No prescription needed to buy.</span></div>
+      <div class="fact"><strong>Wine &amp; Wig events</strong><span>Try on wigs, have some wine and get your makeup done by a professional</span></div>
+      <div class="fact"><strong>A cause people can join</strong><span>The Pink Strand Project, Mane Cause Moments, and designer wigs donated through the MGH Cancer Center to BOTSOGO</span></div>
+    </div>
+    <blockquote>“I found her business on-line and emailed her. She got right back to me and had so much patience…”
+      <footer>Michelle L., from the client stories in your handout</footer>
+    </blockquote>
+    <p class="why">That fast, patient first reply is how many of your clients find you. A concierge makes sure every first message gets that kind of reply at any hour, and collects the photos and details you'd ask for. Then it hands the conversation to you.</p>
   </div>
 </section>
 
@@ -236,7 +274,7 @@ footer p{margin:.3rem 0}
       <p class="eyebrow">This page is the proof</p>
       <h2 id="demo-h">We built this page in one sitting, with AI.</h2>
       <p>That's the "one-shot" idea: we studied your public website, then used AI to plan, write and build this proposal in a single session, with a person checking every line. A new page for an event, a sale or the Pink Strand Project can be made the same way, in days rather than weeks.</p>
-      <p>Try the sample concierge. Its answers are <strong>scripted for this demo</strong> and drawn only from what your own website says today. A real one would learn your full playbook and wouldn't go live until you approve it.</p>
+      <p>Try the sample concierge. Its answers are <strong>scripted for this demo</strong> and drawn only from your own website and handout. A real one would learn your full playbook and wouldn't go live until you approve it.</p>
       <p class="fine">Demo only. Nothing you click here is sent anywhere.</p>
     </div>
     <div class="chat" aria-label="Sample concierge conversation">
@@ -249,6 +287,7 @@ footer p{margin:.3rem 0}
         <button class="chip" type="button" data-q="consult">Is a consultation free?</button>
         <button class="chip" type="button" data-q="insurance">Will insurance cover a wig?</button>
         <button class="chip" type="button" data-q="types">Human hair or synthetic?</button>
+        <button class="chip" type="button" data-q="blow">Will my wig blow off?</button>
         <button class="chip" type="button" data-q="chemo">I'm starting chemo next month.</button>
       </div>
     </div>
@@ -259,7 +298,7 @@ footer p{margin:.3rem 0}
   <div class="wrap">
     <p class="eyebrow">Small things we noticed</p>
     <h2 id="noticed-h">Quick wins on day one</h2>
-    <p class="lead">We noticed these on your public website on December 5, 2026. Each one is easy to fix, and each is exactly the kind of upkeep a concierge retainer covers.</p>
+    <p class="lead">We noticed these on your public website (December 5, 2026) and in your 2023 handout. Each one is easy to fix, and each is exactly the kind of upkeep a concierge retainer covers.</p>
     <div class="noticed">
       <div class="note">
         <h3>Two sets of hours</h3>
@@ -268,6 +307,10 @@ footer p{margin:.3rem 0}
       <div class="note">
         <h3>"Book Online" has nothing to book</h3>
         <p>The Book Online page currently says there's nothing to book. Your best call to action, the free private consultation, deserves a working path, even if it's just a request form you confirm by hand.</p>
+      </div>
+      <div class="note">
+        <h3>Website and handout tell slightly different stories</h3>
+        <p>The website says over 200 wigs in stock; the 2023 handout says over 300. The website names Runway For Recovery as the Pink Strand Project's beneficiary; the handout names Heaps of Hope. Both may be right for their time. A concierge keeps one up-to-date fact sheet that everything draws from.</p>
       </div>
       <div class="note">
         <h3>Your insurance guide is a hidden gem</h3>
@@ -281,7 +324,7 @@ footer p{margin:.3rem 0}
   <div class="wrap">
     <p class="eyebrow">Your neighborhood</p>
     <h2 id="comp-h">Where you stand on the North Shore</h2>
-    <p class="lead">You compete with long-established salons and hospital boutiques. What you have that they don't is <em>you</em>: an owner who wears wigs herself and says so, a boutique with fashion and accessories, and a cause people can join. An AI concierge helps make sure that's what people find first, and that no inquiry waits overnight.</p>
+    <p class="lead">You compete with long-established salons and hospital boutiques. What you have that they don't is <em>you</em>: an owner who wears wigs herself and says so, three years of Best of Salem and Best of Danvers/Peabody awards (per your handout), a boutique with fashion and accessories, and a cause people can join. An AI concierge helps make sure that's what people find first, and that no inquiry waits overnight.</p>
     <div class="table-wrap">
       <table>
         <caption class="fine" style="caption-side:bottom;text-align:left;padding:.6rem 0">From each business's own public listings, December 2026. Please check details before relying on them.</caption>
@@ -364,7 +407,7 @@ footer p{margin:.3rem 0}
 
 <footer>
   <div class="wrap">
-    <p>A proposal from <a href="https://hoonah.ai">Hoonah.ai</a>, prepared for Mane Attraction Wigs. This is not Mane Attraction's website and isn't affiliated with or endorsed by the business. All time figures are estimates.</p>
+    <p>A proposal from <a href="https://hoonah.ai">Hoonah.ai</a>, prepared for Mane Attraction Wigs. This is not Mane Attraction's website and isn't affiliated with or endorsed by the business. The Mane Attraction Wigs name, logo and quoted material belong to Mane Attraction Wigs and appear here only to address this proposal. This page is a one-shot build. All time figures are estimates.</p>
     <p>© 2026 Hoonah</p>
   </div>
 </footer>
@@ -374,8 +417,9 @@ footer p{margin:.3rem 0}
   var A={
     hours:["When are you open?","The boutique is open Tuesday, Wednesday, Friday and Saturday from 12 to 4, and closed Monday, Thursday and Sunday. If you need another day or time, call us and we'll do our best to fit you in. Would you like to request a consultation?"],
     consult:["Is a consultation free?","Yes. Your first private session is free and there's no pressure to buy. You'll see and try real pieces, and talk through what you're looking for. Should I find you a time?"],
-    insurance:["Will insurance cover a wig?","It often can, when hair loss is medical, like cancer treatment or alopecia. The key is the wording: ask your doctor for a prescription for a “cranial hair prosthesis” (not a “wig”), with the specific diagnosis. Our Health Reimbursement page walks through each step, and we\u2019re happy to help you with yours."],
-    types:["Human hair or synthetic?","Both have their fans! The boutique carries human hair, hybrid and synthetic wigs, plus toppers for adding volume, with over 200 pieces in stock. The easiest way to choose is to try a few on. Want to book a free session?"],
+    insurance:["Will insurance cover a wig?","Many insurers will reimburse some or all of the cost when hair loss is medical, like cancer treatment or alopecia. It takes three steps: 1) Get a prescription from your doctor for a “cranial hair prosthesis” (not a “wig”). 2) Bring it to your appointment or email it in, and we’ll create an invoice with all the codes. 3) Send that invoice to your insurer. You don’t need the prescription to buy your wig."],
+    types:["Human hair or synthetic?","Both have their fans! The boutique carries human hair, hybrid and synthetic wigs, plus toppers for adding volume, with hundreds of pieces in stock. The easiest way to choose is to try a few on. Want to book a free session?"],
+    blow:["Will my wig blow off? Is it hot?","No and no! Wigs are comfortable and adjustable, and they won’t blow off. Roll the window down! You can try on any wig with a disposable head covering, and every wig is sanitized afterward."],
     chemo:["I'm starting chemo next month.","Thank you for telling us. You're not alone, and you've come to the right place. I'm going to pass this straight to Nancy so she can reach out to you personally. What's the best way, and time, to contact you?"]
   };
   var log=document.getElementById('log');
