@@ -24,3 +24,4 @@
 ## 2026-12-05
 
 - Added `main-attraction/index.html`: a one-page AI concierge proposal from Hoonah.ai to Mane Attraction Wigs (Peabody, MA). It is reached only by its direct link (https://hoonah.ai/main-attraction/), is not linked from the home page, and has `noindex` set. Placeholders for Joey to fill in before sharing: the retainer price and the contact details (marked `PLACEHOLDER` in HTML comments).
+- 2026-12-06: Updated the 'How we'd work together' section to match the concept episode's method (free chat, 45-minute AI Tools Assessment, AI analysis, a simple report reviewed together, then build and monthly care). New placeholders: the assessment fee and an optional reply-time promise.
