@@ -127,6 +127,32 @@ td a{color:var(--gold);font-weight:500}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--blush);display:grid;place-items:center;font:1.1rem var(--serif)}
 .steps strong{display:block;font-weight:600}
 
+/* offer */
+.offer-sec{background:var(--black);color:#fff}
+.offer-sec .eyebrow{color:var(--gold-light)}
+.offer-sec .lead{color:#e4dcd8}
+.offer{display:grid;gap:2rem;grid-template-columns:1.15fr .85fr;align-items:start;margin-top:1.6rem}
+.rate{width:100%;border-collapse:collapse;background:#1b1817;border:1px solid #3a3230;border-radius:14px;overflow:hidden;margin:0}
+.rate th,.rate td{border-bottom:1px solid #3a3230;padding:.95rem 1.1rem;color:#e9e1dd;font-size:.97rem;vertical-align:top}
+.rate th{background:#231f1e;color:#bdb3ae}
+.rate td small{display:block;color:#a99f9a;font-size:.86rem;margin-top:.15rem}
+.rate .p{white-space:nowrap;text-align:right;font-weight:600}
+.rate s{color:#9a8f8a;font-weight:400}
+.rate .free{color:var(--blush);display:block}
+.rate tfoot td{font:1.25rem var(--serif);color:#fff;border-bottom:0}
+.rate tfoot .p strong{font:2rem var(--serif);font-weight:400;color:var(--blush)}
+.ask{background:var(--pink);color:var(--black);border-radius:16px;padding:1.6rem 1.7rem}
+.ask h3{font-size:1.6rem;margin-bottom:.6rem}
+.ask ul{padding-left:1.1rem;margin:.4rem 0 1rem}
+.ask li{margin:.45rem 0}
+.ask .fine{color:#3a2a2a}
+.ba{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:2rem}
+.ba div{border:1px solid #3a3230;border-radius:14px;padding:1.2rem 1.3rem}
+.ba h3{font-size:1.25rem;margin-bottom:.5rem;color:var(--blush)}
+.ba ul{margin:0;padding-left:1.1rem;color:#ddd5d1;font-size:.96rem}
+.ba li{margin:.35rem 0}
+@media (max-width:820px){.offer,.ba{grid-template-columns:1fr}.rate th,.rate td{padding:.8rem .7rem}}
+
 /* cta */
 .cta{background:var(--black);color:#fff;text-align:center}
 .cta h2{margin-left:auto;margin-right:auto;max-width:22ch}
@@ -161,7 +187,7 @@ footer p{margin:.3rem 0}
       <p class="lead">Nancy, your clients come to you during some of the hardest moments of their lives. They need your warmth, your eye and your time. This page shows how a little AI, set up and looked after by us, could handle the repetitive work around your boutique so more of your day goes to them.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#meet">Let's talk for 20 minutes</a>
-        <a class="btn btn-ghost" href="#demo">Try the sample concierge</a>
+        <a class="btn btn-ghost" href="#offer">See the free founding offer</a>
       </div>
       <p class="oneshot"><b>One-shot build</b> Made by Hoonah.ai with AI in a single session from your website and handout, and checked by a person.</p>
     </div>
@@ -368,15 +394,13 @@ footer p{margin:.3rem 0}
         <li><strong>A simple report, reviewed together</strong>A short report with a summary, a chart of effort against impact, the quick wins to do first, a four-day starter plan, and an honest estimate of the time it could give back. It recommends 3–7 tools. We go through it with you, and you decide what, if anything, to do next.</li>
         <li><strong>Build, then monthly care</strong>If you'd like help, we set up the pieces you chose and you approve everything before it goes live. Then the care plan keeps it current.</li>
       </ol>
-      <!-- PLACEHOLDER: Joey to decide the assessment fee (and any guarantee) before mentioning a price here. -->
-      <p class="fine">The assessment fee is to be agreed. You keep the report and its recommendations whether or not you hire us for anything else.</p>
+      <p class="fine">You keep the report and its recommendations whether or not you hire us for anything else. Prices for each step are in the offer below.</p>
     </div>
     <div class="price" aria-labelledby="ret-h">
       <p class="eyebrow">Concierge retainer</p>
       <h3 id="ret-h" style="font-size:1.7rem">Monthly care plan</h3>
-      <!-- PLACEHOLDER: Joey to set the monthly retainer price before sharing. -->
-      <p class="amt"><span class="placeholder">$[price] / month</span></p>
-      <p class="fine" style="color:#bdb3ae">Price to be agreed together. No long contract.</p>
+      <p class="amt">$600 / month</p>
+      <p class="fine" style="color:#bdb3ae">Month to month after the first three. Cancel anytime, and keep everything we built.</p>
       <ul>
         <li>Two 45-minute working calls a month. We build new AI helpers together, written in your voice, and teach you to use them yourself</li>
         <li>Updates to your pages, hours, FAQs and event info as things change</li>
@@ -389,11 +413,67 @@ footer p{margin:.3rem 0}
   </div>
 </section>
 
+<section id="offer" class="offer-sec" aria-labelledby="offer-h">
+  <div class="wrap">
+    <p class="eyebrow">Our founding case-study offer</p>
+    <h2 id="offer-h">Here's what it costs. For you, it's free.</h2>
+    <p class="lead">Hoonah.ai is launching its AI concierge service, and we want our first story to be a great one. We'd like it to be yours. Below is our standard pricing, so you can see exactly what you'd be getting. In exchange for letting us share the results as a case study, we'll do all of it for free.</p>
+
+    <div class="offer">
+      <div class="table-wrap">
+        <table class="rate">
+          <caption class="fine" style="caption-side:bottom;text-align:left;padding:.6rem 0;color:#a99f9a">Hoonah.ai standard pricing, December 2026.</caption>
+          <thead><tr><th scope="col">What's included</th><th scope="col" class="p">Standard price</th></tr></thead>
+          <tbody>
+            <tr><td><strong>AI Tools Assessment</strong><small>A 45-minute conversation, an AI-assisted analysis, a simple report with 3–7 recommended tools, and a review call</small></td><td class="p"><s>$750</s><span class="free">Free</span></td></tr>
+            <tr><td><strong>Concierge Build Week</strong><small>Five days and three short meetings: a consultation request page, a website FAQ concierge trained on your site and handout, a step-by-step insurance walkthrough, and review and follow-up messages in your voice</small></td><td class="p"><s>$2,500</s><span class="free">Free</span></td></tr>
+            <tr><td><strong>One Feature Day</strong><small>Your pick, for example a Wine &amp; Wig event sign-up page, a Pink Strand Project page, or a social post kit</small></td><td class="p"><s>$500</s><span class="free">Free</span></td></tr>
+            <tr><td><strong>Concierge Care, first 3 months</strong><small>Two working calls a month, updates as things change, weekly post drafts, a monthly time-saved report</small></td><td class="p"><s>$1,800</s><span class="free">Free</span></td></tr>
+          </tbody>
+          <tfoot><tr><td>Total value <small>$5,550 at standard prices</small></td><td class="p"><s>$5,550</s><br><strong>$0</strong></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="ask">
+        <h3>What we ask in return</h3>
+        <ul>
+          <li><strong>Permission to tell the story.</strong> We'd use your business name, logo and before-and-after results on hoonah.ai and in our marketing. You see and approve everything first.</li>
+          <li><strong>Help us measure it.</strong> A quick weekly note (about 5 minutes) on calls, messages and time spent, so the numbers are real.</li>
+          <li><strong>An honest review after 90 days.</strong> A short quote, and a photo or quick video if you're comfortable. Only if you're happy with the results.</li>
+        </ul>
+        <p class="fine">No client names, photos or health details are ever part of the case study. After 3 months, continue Concierge Care at $600 a month or stop. Either way, you keep everything we built.</p>
+      </div>
+    </div>
+
+    <div class="ba" aria-label="What the case study would measure">
+      <div>
+        <h3>Before: what we'd measure first</h3>
+        <ul>
+          <li>Hours a week on calls, texts, emails and DMs</li>
+          <li>How long a first inquiry waits for a reply</li>
+          <li>How consultations get booked today (the Book Online page has nothing to book)</li>
+          <li>How often the same questions come up: hours, insurance, wig types</li>
+          <li>How often you post, and how many new reviews arrive</li>
+        </ul>
+      </div>
+      <div>
+        <h3>After: what we'd hope to show</h3>
+        <ul>
+          <li>Every inquiry gets a warm first reply right away, with details collected</li>
+          <li>Consultation requests arrive ready for you to confirm</li>
+          <li>One set of hours and facts, the same everywhere</li>
+          <li>Posts and review requests that go out without you having to remember them</li>
+          <li>The real hours you got back, measured every month for three months</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="meet" class="cta" aria-labelledby="meet-h">
   <div class="wrap">
     <p class="eyebrow" style="color:var(--gold-light)">Next step</p>
     <h2 id="meet-h">Let's sit down for 20 minutes.</h2>
-    <p class="lead">No pitch deck and no obligation. Just a conversation about where your time goes and whether any of this would help.</p>
+    <p class="lead">No pitch deck and no obligation. Just a conversation about where your time goes, whether this would help, and whether you'd like to be our founding case study.</p>
     <ul class="times">
       <li><b>At the boutique</b>Before you open, any day you choose</li>
       <li><b>A phone call</b>Whenever suits your schedule</li>
