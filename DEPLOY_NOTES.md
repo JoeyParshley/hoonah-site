@@ -35,3 +35,13 @@
 - 2026-12-06: Google verified hoonah.ai and activated Gmail. Gmail's own forwarding option wasn't offered on the new account, so forwarding is an Admin routing rule instead (Apps > Gmail > Routing, "Forward hoonah@ to personal Gmail"): inbound and internal inbound mail is also delivered to Joey's Gmail, and the original stays in the hoonah@ inbox. Tested: a message from hoonah@ to itself arrived in both inboxes.
 - 2026-12-06: DKIM is on. Google's GoDaddy connector had already published the `google._domainkey` TXT record (2048-bit), so Start authentication was all that was needed. Admin status: "Authenticating email with DKIM."
 - 2026-12-06: Added `about/index.html`, a conversational About / resume page for Joey, built from his LinkedIn experience and Boston University MET course list (course names only, no grades; the withdrawn course is left out). Contact is hoonah@hoonah.ai and LinkedIn; no phone number. The home page now links to it from the nav ("About") and the footer ("About Joey").
+
+
+## 2026-12-08 — Private photo intake
+
+- Added standalone `/upload` and Node `/api/photo-upload` on the existing Vercel project. Existing home, About, proposal and montage pages are unchanged.
+- Expiring private upload capability, no customer login; recursive folders and picker fallback; original bytes, names and nested paths; progress, status recovery and manual retry. Only upload actions are exposed. Drive authorization and upload session URLs stay server-side/encrypted.
+- Dedicated father birthday intake, separate from the sister montage. Credentials and folder configuration are sensitive server environment variables, never public source.
+- Six automated tests pass. Real HTTPS and whole-folder browser tests passed with harmless >1 MB images; independent Drive readback verified bytes and checksums, nested paths and text-file exclusion. Invalid access, unsafe paths, unsupported files and size limits were blocked live.
+- Owner-only Google OAuth is currently in Testing. Current private link expires Dec 14 at 13:31 Eastern, before the seven-day Google test token expiry. Renew authorization or finish OAuth publishing before extending access. See UPLOAD_HANDOFF.md for operational details.
+- Production deployed through the Vercel CLI, with verified source saved to the existing main branch after explicit user approval. No purchases or billing upgrades.

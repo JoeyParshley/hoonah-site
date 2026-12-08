@@ -1,0 +1,6 @@
+{
+  "name": "hoonah-site",
+  "private": true,
+  "scripts": { "test": "node --test", "dev": "node scripts/dev.cjs" },
+  "engines": { "node": ">=20" }
+}
