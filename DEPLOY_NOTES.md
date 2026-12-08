@@ -45,3 +45,5 @@
 - Six automated tests pass. Real HTTPS and whole-folder browser tests passed with harmless >1 MB images; independent Drive readback verified bytes and checksums, nested paths and text-file exclusion. Invalid access, unsafe paths, unsupported files and size limits were blocked live.
 - Owner-only Google OAuth is currently in Testing. Current private link expires Dec 14 at 13:31 Eastern, before the seven-day Google test token expiry. Renew authorization or finish OAuth publishing before extending access. See UPLOAD_HANDOFF.md for operational details.
 - Production deployed through the Vercel CLI, with verified source saved to the existing main branch after explicit user approval. No purchases or billing upgrades.
+
+- 2026-12-08 sharing fix (abe794a): preserve the private URL fragment, add Copy private upload link and fallback, clarify missing-link message. Seven tests pass; live refresh keeps upload buttons enabled. Existing no-referrer/CSP and server authorization remain.

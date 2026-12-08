@@ -7,7 +7,7 @@ Recovered repository: `JoeyParshley/hoonah-site`, baseline `37c1fef`, branch `co
 ## Behavior and boundaries
 
 - `/upload` is a standalone static page; the home page and existing montage pages are unchanged.
-- The owner shares a random 256-bit capability in the URL fragment. The browser removes it from the address bar. A hash, expiry and fixed destination live in server environment settings. Invitation rotation revokes existing upload sessions because every request rechecks it.
+- The owner shares a random 256-bit capability in the URL fragment. The browser retains the fragment so refresh and sharing keep access. A Copy private upload link control includes the complete capability; the no-referrer policy remains. A hash, expiry and fixed destination live in server environment settings. Invitation rotation revokes existing upload sessions because every request rechecks it.
 - Customer requests can only check readiness, create an upload plan, start a file session, send chunks and query that session's upload offset. No customer file listing, download, delete, overwrite, arbitrary folder destination or Drive credentials.
 - Folder drop walks every browser directory-reader page recursively. `webkitdirectory` is the folder-picker fallback; individual photo selection is also available.
 - Supported originals: JPEG, PNG, GIF, WebP, TIFF, HEIC and HEIF. Extension and signature checks reject obvious masquerading files. These are format-header checks, not complete decoding, content moderation or malware scanning. No image conversion or restoration is performed.
@@ -48,3 +48,8 @@ Shared status appended to Hoonah Connect — Current Session Handoff and verifie
 - Diagnostic tests left a few empty/sample-only upload batches in the new intake. They contain no family photos and were not deleted. No existing files were overwritten, moved or removed. No paid purchases or billing upgrades.
 - Local private evidence is in the chat workspace's `work/connection/authorized`: `smoke-result.json`, `browser-result.json`, `intake.json`; credentials and the private link are separate 0600 files. Do not commit or paste them into shared context.
 - The verified source is saved to the existing main branch with explicit user approval. Production is deployed on the existing Vercel project; other page source is unchanged.
+
+
+## Sharing fix — 2026-12-08
+
+The initial page stripped the invitation after opening. Sharing the shortened address then disabled upload controls for recipients. Main commit abe794a retains the fragment and adds Copy private upload link with a selectable fallback. Seven tests pass, including copy/reopen behavior, and live browser refresh preserves upload access. The configured invitation expiry is unchanged.
