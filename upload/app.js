@@ -22,8 +22,8 @@ if(typeof module !== 'undefined') module.exports=PhotoFiles;
 if(typeof document !== 'undefined') (()=>{
   const $=id=>document.getElementById(id);
   let invite=new URLSearchParams(location.hash.slice(1)).get('key') || '';
-  // Remove the capability from the address bar and history before any links are followed.
-  history.replaceState(null,'',location.pathname);
+  // Keep the fragment so reloading and sharing the address retain the upload capability.
+  // Fragments never enter HTTP requests; no-referrer and CSP protect outbound navigation.
   let rows=[], busy=false, ready=false, planned=false;
   const limits={fileBytes:50*1024**2,files:500,batchBytes:2*1024**3,chunkBytes:1024**2};
   function notice(message,error=false) { $('notice').textContent=message; $('notice').classList.toggle('error',error); }
@@ -110,6 +110,17 @@ if(typeof document !== 'undefined') (()=>{
     await select(Array.from(event.target.files).map(file=>({file,path:file.webkitRelativePath||file.name})));event.target.value='';
   };
   $('send').onclick=send;$('retry').onclick=send;
+  $('copyLink').onclick=async()=>{
+    const link=location.origin+location.pathname+'#key='+encodeURIComponent(invite);
+    try {
+      await navigator.clipboard.writeText(link);
+      $('shareStatus').textContent='Private upload link copied. You can send it to your family.';
+    } catch {
+      $('shareFallback').value=link;$('shareFallback').hidden=false;
+      $('shareFallback').focus();$('shareFallback').select();
+      $('shareStatus').textContent='Copy the complete private link from this box.';
+    }
+  };
   const drop=$('drop');
   drop.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!busy&&ready){e.preventDefault();$('folderInput').click();}};
   drop.ondragover=e=>{e.preventDefault();if(!busy&&ready)drop.classList.add('over');};drop.ondragleave=()=>drop.classList.remove('over');
@@ -128,8 +139,8 @@ if(typeof document !== 'undefined') (()=>{
   };
   window.addEventListener('beforeunload',event=>{if(busy){event.preventDefault();event.returnValue='';}});
   (async()=>{
-    if(!invite)return notice('Please open the private upload link Joey sent you to send photos.',true);
-    try {const result=await api('check');Object.assign(limits,result.limits);ready=true;lock(false);notice('Your private birthday collection is ready. Choose a photo folder to begin.');}
+    if(!invite)return notice('This address is missing the private upload link. Please reopen the original link Joey sent you.',true);
+    try {const result=await api('check');Object.assign(limits,result.limits);ready=true;lock(false);$('share').hidden=false;notice('Your private birthday collection is ready. Choose a photo folder to begin.');}
     catch(e){notice(e.message,true);}
   })();
 })();

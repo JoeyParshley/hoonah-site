@@ -93,21 +93,21 @@ class Element {
   constructor(){this.hidden=false;this.disabled=false;this.value=0;this.children=[];this.textContent='';this.classList={toggle(){},add(){},remove(){}};}
   replaceChildren(){this.children=[];}append(el){this.children.push(el);}click(){return this.onclick?.();}
 }
-async function browserApp() {
+async function browserApp(hash='#key='+invite) {
   const elements=new Map();const get=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
-  let hashRemoved=false;
+  let hashRemoved=false,copied='';
   const browserFetch=async(url,opts)=>{assert.equal(url,'/api/photo-upload');const result=await call(JSON.parse(opts.body));return Response.json(result,{status:result.status});};
   class Reader {readAsDataURL(blob){blob.arrayBuffer().then(bytes=>{this.result='data:application/octet-stream;base64,'+Buffer.from(bytes).toString('base64');this.onload();});}}
-  const context=vm.createContext({document:{getElementById:get,createElement:()=>new Element()},location:{hash:'#key='+invite,pathname:'/upload'},history:{replaceState(){hashRemoved=true;}},window:{addEventListener(){}},URLSearchParams,AbortSignal,FileReader:Reader,fetch:browserFetch,setTimeout:fn=>setTimeout(fn,0),console});
+  const context=vm.createContext({document:{getElementById:get,createElement:()=>new Element()},location:{hash,pathname:'/upload',origin:'https://hoonah.ai'},navigator:{clipboard:{async writeText(text){copied=text;}}},history:{replaceState(){hashRemoved=true;}},window:{addEventListener(){}},URLSearchParams,AbortSignal,FileReader:Reader,fetch:browserFetch,setTimeout:fn=>setTimeout(fn,0),console});
   vm.runInContext(fs.readFileSync(require.resolve('../upload/app.js'),'utf8'),context);
   for(let i=0;i<20&&!get('choose').disabled===false;i++)await new Promise(r=>setTimeout(r,1));
   await new Promise(r=>setTimeout(r,10));
-  return{get,hashRemoved};
+  return{get,hashRemoved,get copied(){return copied;}};
 }
 test('real frontend + backend + Drive emulator: nested folder, skipped file, interrupted chunk, exact originals, confirmation, no overwrite',async()=>{
   const drive=fakeDrive();
   try{
-    const app=await browserApp();assert(app.hashRemoved);assert.equal(app.get('choose').disabled,false);
+    const app=await browserApp();assert.equal(app.hashRemoved,false);assert.equal(app.get('choose').disabled,false);
     const files=[new File([image],'same.png'),new File([image],'same.png'),new File(['notes'],'readme.txt')];
     Object.defineProperty(files[0],'webkitRelativePath',{value:'Family/same.png'});
     Object.defineProperty(files[1],'webkitRelativePath',{value:'Family/Childhood/same.png'});
@@ -141,4 +141,18 @@ test('API rejects spoofed first bytes and oversized/tampered chunks before Drive
     assert.equal((await call({invite,action:'chunk',session:start.session+'bad',offset:0,data:'AAAA'})).status,403);
     assert.equal(drive.chunkCalls,0);
   }finally{global.fetch=originalFetch;}
+});
+
+test('shared private links survive opening/reopening and Copy includes the capability',async()=>{
+  fakeDrive();
+  try {
+    const first=await browserApp();
+    assert.equal(first.hashRemoved,false);
+    await first.get('copyLink').click();
+    assert.equal(first.copied,'https://hoonah.ai/upload#key='+invite);
+    const reopened=await browserApp(new URL(first.copied).hash);
+    assert.equal(reopened.get('choose').disabled,false);
+    const plain=await browserApp('');
+    assert.match(plain.get('notice').textContent,/missing the private upload link/);
+  } finally {global.fetch=originalFetch;}
 });
