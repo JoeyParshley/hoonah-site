@@ -47,3 +47,7 @@
 - Production deployed through the Vercel CLI, with verified source saved to the existing main branch after explicit user approval. No purchases or billing upgrades.
 
 - 2026-12-08 sharing fix (abe794a): preserve the private URL fragment, add Copy private upload link and fallback, clarify missing-link message. Seven tests pass; live refresh keeps upload buttons enabled. Existing no-referrer/CSP and server authorization remain.
+
+## 2026-12-11
+
+- Added `hoonah-montage/joe/photos/` (hoonah.ai/hoonah-montage/joe/photos): unlisted, noindex page for Nancy showing every photo in the Drive intake folder "Dad's Birthday Montage — Photo Intake" (live, via the joe Apps Script's new `?action=gallery`), with an "Upload more photos" button to /hoonah-montage/joe and a slot for the draft montage video (`draft1.mp4` beside the page; hidden until the file is added). Added a robots noindex meta tag to `hoonah-montage/joe/index.html`. Apps Script change notes: ~/projects/montages/joe/APPS_SCRIPT_CHANGE.md.
