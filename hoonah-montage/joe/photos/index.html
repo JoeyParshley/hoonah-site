@@ -45,6 +45,7 @@ h2{font-size:clamp(1.5rem,3.5vw,2rem)}
 .video p{color:var(--muted);font-size:.92rem;margin:.6rem 0 0}
 .head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
 .count{color:var(--muted);font-size:.95rem}
+.credit{color:var(--muted);font-size:.9rem;margin:.4rem 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.6rem;margin-top:1.4rem}
 .grid button{position:relative;display:block;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--line);aspect-ratio:1;cursor:zoom-in}
 .grid img{width:100%;height:100%;object-fit:cover;display:block}
@@ -104,6 +105,17 @@ footer{padding-block:2rem;border-top:1px solid var(--line);color:var(--muted);te
       <div class="empty" id="empty" hidden></div>
     </div>
   </section>
+
+  <section class="band" id="stock-band" hidden>
+    <div class="wrap">
+      <div class="head">
+        <h2>Stock photos</h2>
+        <span class="count" id="stock-count"></span>
+      </div>
+      <p class="credit">Extra pictures for the montage, not family photos. Stock photos: Wikimedia Commons contributors (CC BY / CC BY-SA).</p>
+      <div class="grid" id="stock-grid"></div>
+    </div>
+  </section>
 </main>
 
 <dialog id="lb" aria-label="Photo viewer">
@@ -122,7 +134,7 @@ footer{padding-block:2rem;border-top:1px solid var(--line);color:var(--muted);te
 const CONFIG = {
   // Same Apps Script web app as /hoonah-montage/joe; ?action=gallery lists the Drive intake folder.
   galleryUrl: "https://script.google.com/macros/s/AKfycbxcNGOlixengiIMY3_phlOjAiERoLOJ_W1T05B48uDlDk207gbf0PDp7ctJooYfX71lBQ/exec?action=gallery",
-  video: "draft1.mp4",
+  video: "/hoonah-montage/joe/photos/draft1.mp4",
   pageSize: 60,
 };
 
@@ -133,7 +145,8 @@ vid.src = CONFIG.video;
 
 const grid = document.getElementById("grid"), countEl = document.getElementById("count");
 const moreBtn = document.getElementById("more"), emptyEl = document.getElementById("empty");
-let items = [], shown = 0, current = 0;
+let items = [], family = 0, shown = 0, current = 0;
+const isStock = it => /^stock photos/i.test(it.folder || "");
 
 const thumb = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`;
 const alt = (id, w) => `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w${w}`;
@@ -147,10 +160,7 @@ function when(iso) {
 }
 const recent = iso => Date.now() - new Date(iso).getTime() < 3 * 864e5;
 
-function renderMore() {
-  const next = items.slice(shown, shown + CONFIG.pageSize);
-  next.forEach((it, k) => {
-    const i = shown + k;
+function tile(it, i, into) {
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("aria-label", `Open photo ${i + 1} of ${items.length}`);
@@ -160,10 +170,13 @@ function renderMore() {
     b.append(img);
     if (recent(it.created)) { const n = document.createElement("span"); n.className = "new"; n.textContent = "New"; b.append(n); }
     b.addEventListener("click", () => open(i));
-    grid.append(b);
-  });
+    into.append(b);
+}
+function renderMore() {
+  const next = items.slice(shown, Math.min(shown + CONFIG.pageSize, family));
+  next.forEach((it, k) => tile(it, shown + k, grid));
   shown += next.length;
-  moreBtn.hidden = shown >= items.length;
+  moreBtn.hidden = shown >= family;
 }
 
 const lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg"), lbcap = document.getElementById("lbcap");
@@ -205,9 +218,16 @@ fetch(CONFIG.galleryUrl + (location.search.includes("fresh") ? "&fresh=1" : ""))
     if (!data || !data.ok || typeof data.count !== "number") {
       return empty("The photo list is still being connected. Please check back soon.");
     }
-    items = data.items || [];
-    if (!items.length) return empty("No photos yet. Be the first to add one!");
-    countEl.textContent = `${items.length} photo${items.length === 1 ? "" : "s"}`;
+    const all = data.items || [];
+    const fam = all.filter(it => !isStock(it)), stock = all.filter(isStock);
+    items = fam.concat(stock); family = fam.length;
+    if (stock.length) {
+      document.getElementById("stock-band").hidden = false;
+      document.getElementById("stock-count").textContent = `${stock.length} photo${stock.length === 1 ? "" : "s"}`;
+      stock.forEach((it, k) => tile(it, family + k, document.getElementById("stock-grid")));
+    }
+    if (!family) return empty("No family photos yet. Be the first to add one!");
+    countEl.textContent = `${family} photo${family === 1 ? "" : "s"}`;
     renderMore();
   })
   .catch(() => empty("Couldn't load the photos just now. Please refresh the page in a minute."));
