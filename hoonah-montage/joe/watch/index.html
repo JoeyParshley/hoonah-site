@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>The Parshleys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0b0b0c;--ink:#f3efe7;--muted:#a59f94;--line:#26262a;--accent:#c9a45c;
+  --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--sans);min-height:100vh}
+main{max-width:1100px;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+header{text-align:center;margin-bottom:1.75rem}
+.eyebrow{font:600 .75rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font:650 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);margin:.7rem 0 .4rem}
+h1 em{font-weight:500;font-size:.55em;display:block;color:var(--muted)}
+.lede{color:var(--muted);margin:0}
+.player{position:relative;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.6);border:1px solid var(--line)}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.tips{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:1.75rem 0 0;padding:0;list-style:none}
+.tips li{border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;color:var(--muted);font-size:.95rem}
+.tips b{display:block;color:var(--ink);font-weight:600;margin-bottom:.2rem}
+.err{display:none;margin-top:1rem;padding:1rem;border:1px solid #6b3b3b;border-radius:12px;color:#f0c9c9}
+footer{margin-top:2.5rem;text-align:center;color:#6f6a62;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">A family tribute to Dad</div>
+    <h1><em>the</em>Parshleys</h1>
+    <p class="lede">About 12 minutes. Turn the sound up.</p>
+  </header>
+
+  <div class="player">
+    <video id="film" controls playsinline preload="metadata" poster="poster.jpg"
+           controlslist="nodownload" src="https://pub-21d532483aea4d37955c7a510fd88688.r2.dev/the-parshleys-eccc29566eb4.mp4"></video>
+  </div>
+  <p class="err" id="err">The video didn't load. Check your connection and refresh the page. On a slow connection, give it a minute to start.</p>
+
+  <ul class="tips">
+    <li><b>Press play</b>It starts in a few seconds and keeps loading as it plays.</li>
+    <li><b>Go full screen</b>Use the square icon in the player, or turn your phone sideways.</li>
+    <li><b>Watch on a TV</b>Use AirPlay or Chromecast from the player, or connect a laptop with HDMI.</li>
+    <li><b>Use Wi-Fi if you can</b>It's a big video (about 230 MB), so Wi-Fi is smoother than cell data.</li>
+  </ul>
+
+  <footer>Made with love by the family · please don't share this link outside the family</footer>
+</main>
+<script>
+document.getElementById('film').addEventListener('error',function(){document.getElementById('err').style.display='block'});
+</script>
+</body>
+</html>
